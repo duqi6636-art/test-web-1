@@ -239,7 +239,7 @@ func SetOpen(c *gin.Context) {
 	// 参数绑定和验证
 	var params struct {
 		IsOpen string `form:"is_open" binding:"required,oneof=on off 1 0"`
-		Cate   string `form:"cate" binding:"required,oneof=email google_auth"`
+		Cate   string `form:"cate" binding:"required,oneof=email google"`
 	}
 
 	if err := c.ShouldBind(&params); err != nil {
@@ -249,6 +249,10 @@ func SetOpen(c *gin.Context) {
 
 	cate := params.Cate
 	open := params.IsOpen
+
+	if cate == "google" {
+		cate = "google_auth"
+	}
 
 	// 用户身份校验
 	resCode, msg, user := DealUser(c)
@@ -604,7 +608,7 @@ func SecurityPromptNeed(c *gin.Context) {
 			break
 		}
 	}
-	if hasAuth == 1 && (userInfo.PayMoney >= 1000 || userInfo.IsPay == "1") {
+	if hasAuth == 0 && (userInfo.PayMoney >= 1000 || userInfo.IsPay == "1") {
 		sp := models.GetUserSecurityPrompt(user.Id)
 		if sp.Suppressed == 1 {
 			need = 0
