@@ -156,7 +156,8 @@ func webRouter(router *gin.Engine) {
 	web.POST("/user/country_info", controller.GetUserCountryInfo)          // 获取当前用户的国家信息
 
 	// 流量帐密子账号
-	web.POST("/account/get_info", controller.GetAccountInfo)                          // 获取流量信息
+	web.POST("/account/get_info", controller.GetAccountInfo) // 获取流量信息
+	web.POST("/account/package_activated", controller.GetPackageActivated)
 	web.POST("/account/set_send", controller.SetSendFlows)                            // 设置流量预警
 	web.POST("/account/all_lists", controller.GetUserAccountAllList)                  // 获取子账号帐密列表 包含主账户
 	web.POST("/account/all_lists_download", controller.GetUserAccountAllListDownload) // 获取子账号帐密列表 包含主账户
