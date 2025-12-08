@@ -5,10 +5,11 @@ import (
 	"api-360proxy/web/models"
 	"api-360proxy/web/pkg/util"
 	"fmt"
-	"github.com/gin-gonic/gin"
 	"math"
 	"strings"
 	"time"
+
+	"github.com/gin-gonic/gin"
 )
 
 /* 新版账号密码*/
@@ -235,6 +236,55 @@ func GetAccountInfo(c *gin.Context) {
 	resData["sock5_status"] = userInfo.IpStatus
 
 	JsonReturn(c, 0, "__T_SUCCESS", resData)
+	return
+}
+
+func GetPackageActivated(c *gin.Context) {
+	now := util.GetNowInt()
+	resCode, msg, user := DealUser(c)
+	if resCode != e.SUCCESS {
+		JsonReturn(c, resCode, msg, nil)
+		return
+	}
+
+	act := map[string]int{}
+
+	uf := models.GetUserFlowInfo(user.Id)
+	act["residential"] = 0
+	if uf.ID > 0 && uf.Status == 1 && uf.Flows > 0 && uf.ExpireTime > now {
+		act["residential"] = 1
+	}
+
+	di := models.GetUserDynamicIspInfo(user.Id)
+	act["dynamic_isp"] = 0
+	if di.ID > 0 && di.Status == 1 && di.Flows > 0 && di.ExpireTime > now {
+		act["dynamic_isp"] = 1
+	}
+
+	flowDays := models.GetUserFlowDayByUid(user.Id)
+	act["flow_day"] = 0
+	for _, d := range flowDays {
+		if d.Status == 1 && d.ExpireTime > now {
+			act["flow_day"] = 1
+			break
+		}
+	}
+
+	_, staticList := models.GetUserStaticIp(user.Id)
+	act["static"] = 0
+	for _, s := range staticList {
+		if s.Status >= 1 && s.Balance > 0 && s.ExpireDay > 0 {
+			act["static"] = 1
+			break
+		}
+	}
+
+	act["isp"] = 0
+	if user.Balance > 0 {
+		act["isp"] = 1
+	}
+
+	JsonReturn(c, e.SUCCESS, "__T_SUCCESS", act)
 	return
 }
 
