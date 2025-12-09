@@ -37,6 +37,7 @@ func GetAccountInfo(c *gin.Context) {
 	flowDate := "--"
 	flowExpire := 0
 	flowStatus := 1
+	flowFreeze := 0
 	userFlowInfo := models.GetUserFlowInfo(userInfo.Id)
 	if userFlowInfo.ID != 0 {
 		//if userFlowInfo.Flows > 0 {	// 这里注释掉，因为有些用户流量 允许用户的流量为负数 20250114 需求
@@ -66,7 +67,15 @@ func GetAccountInfo(c *gin.Context) {
 	} else {
 		flowChar = 1024 * 1024
 	}
-	send_flow = util.ItoS(int(flow / flowChar)) //设置信息
+
+	if flows > 0 && flowExpire == 1 {
+		flowFreeze = 1
+	}
+
+	send_flow = util.ItoS(int(flow / flowChar))
+	if send_flow == "0" {
+		send_flow = ""
+	}
 	//}
 	flowStr, flowUnit := DealFlowChar(flows, "GB")
 	flowMbStr, flowMbUnit := DealFlowChar(flows, "MB")
@@ -83,6 +92,7 @@ func GetAccountInfo(c *gin.Context) {
 	flowsInfo["send_flow"] = send_flow
 	flowsInfo["send_unit"] = send_unit
 	flowsInfo["send_email"] = send_email
+	flowsInfo["flow_freeze"] = flowFreeze
 
 	resData["flows"] = flowsInfo //流量信息
 
@@ -185,6 +195,7 @@ func GetAccountInfo(c *gin.Context) {
 	dynamicIspExpire := 0
 	userIspFlowInfo := models.GetUserDynamicIspInfo(userInfo.Id)
 	dynamicIspStatus := 1
+	dynamicIspFreeze := 0
 	if userIspFlowInfo.ID > 0 {
 		if userIspFlowInfo.Flows > 0 {
 			dynamicIspFlows = userIspFlowInfo.Flows
@@ -212,7 +223,14 @@ func GetAccountInfo(c *gin.Context) {
 	} else {
 		flowIspChar = 1024 * 1024
 	}
-	send_isp_flow = util.ItoS(int(send_isp / flowIspChar)) //设置信息
+	if dynamicIspFlows > 0 && dynamicIspDate == "1" {
+		dynamicIspFreeze = 1
+	}
+
+	send_isp_flow = util.ItoS(int(send_isp / flowIspChar))
+	if send_isp_flow == "0" {
+		send_isp_flow = ""
+	}
 
 	flowIspStr, flowIspUnit := DealFlowChar(dynamicIspFlows, "GB")
 	flowIspMbStr, flowIspMbUnit := DealFlowChar(dynamicIspFlows, "MB")
@@ -230,6 +248,7 @@ func GetAccountInfo(c *gin.Context) {
 	dynamicIspInfo.UnitGb = flowIspUnit
 	dynamicIspInfo.UnitMb = flowIspMbUnit
 	dynamicIspInfo.SendEmail = userIspFlowInfo.SendEmail
+	dynamicIspInfo.FlowFreeze = dynamicIspFreeze
 	// -- 动态流量信息 -- end  //
 
 	resData["dynamic_isp"] = dynamicIspInfo //动态流量信息

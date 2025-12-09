@@ -31,6 +31,7 @@ type GetFlowsStruct struct {
 	SendEmail  string `json:"send_email"`  // 发送邮箱
 	UnitGb     string `json:"unit_gb"`     // 单位为GB
 	UnitMb     string `json:"unit_mb"`     // 单位为MB
+	FlowFreeze int    `json:"flow_freeze"`
 }
 
 var userDynamicIspTable = "cm_user_dynamic_isp"
