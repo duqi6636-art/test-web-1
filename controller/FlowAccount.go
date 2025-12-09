@@ -53,6 +53,7 @@ func GetAccountInfo(c *gin.Context) {
 	send_open := userFlowInfo.SendOpen
 	send_flow := ""
 	send_unit := "GB"
+	send_email := userFlowInfo.SendEmail
 	//if userFlowInfo.SendFlows > 0 {
 	flow := userFlowInfo.SendFlows
 	send_unit = userFlowInfo.SendUnit
@@ -81,6 +82,7 @@ func GetAccountInfo(c *gin.Context) {
 	flowsInfo["send_open"] = send_open
 	flowsInfo["send_flow"] = send_flow
 	flowsInfo["send_unit"] = send_unit
+	flowsInfo["send_email"] = send_email
 
 	resData["flows"] = flowsInfo //流量信息
 
@@ -227,6 +229,7 @@ func GetAccountInfo(c *gin.Context) {
 	dynamicIspInfo.SendUnit = send_isp_unit
 	dynamicIspInfo.UnitGb = flowIspUnit
 	dynamicIspInfo.UnitMb = flowIspMbUnit
+	dynamicIspInfo.SendEmail = userIspFlowInfo.SendEmail
 	// -- 动态流量信息 -- end  //
 
 	resData["dynamic_isp"] = dynamicIspInfo //动态流量信息
