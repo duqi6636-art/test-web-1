@@ -18,6 +18,7 @@ type UserFlow struct {
 	SendOpen   int    `json:"send_open"`   // 流量阀值 开关
 	SendFlows  int64  `json:"send_flows"`  // 流量阀值
 	SendUnit   string `json:"send_unit"`   // 流量阀值 单位
+	SendEmail  string `json:"send_email"`  // 发送邮箱
 	Day        int    `json:"day"`         // 过期天数
 	DayMax     int    `json:"day_max"`     // 过期天数-最大
 	ExpireTime int    `json:"expire_time"` // 过期时间
