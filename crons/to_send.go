@@ -14,7 +14,7 @@ func CheckDoSending() {
 		fmt.Println("no data")
 	} else {
 		for _, v := range lists {
-			email := v.Email
+			email := v.SendEmail
 
 			if email != "" {
 				default_mail := models.GetConfigVal("default_email")
@@ -56,7 +56,7 @@ func CheckLongIspDoSending() {
 		fmt.Println("no data")
 	} else {
 		for _, v := range lists {
-			email := v.Email
+			email := v.SendEmail
 
 			if email != "" {
 				default_mail := models.GetConfigVal("default_email")

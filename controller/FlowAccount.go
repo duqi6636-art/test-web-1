@@ -562,6 +562,7 @@ func SetSendFlows(c *gin.Context) {
 	openStr := strings.TrimSpace(c.DefaultPostForm("open", "0"))
 	flowStr := strings.TrimSpace(c.DefaultPostForm("flow", "0"))
 	flowUnit := strings.TrimSpace(c.DefaultPostForm("unit", "GB"))
+	email := strings.TrimSpace(c.DefaultPostForm("email", ""))
 
 	flowUnit = strings.ToUpper(flowUnit)
 	if flowUnit == "GB" || flowUnit == "MB" || flowUnit == "KB" {
@@ -591,6 +592,11 @@ func SetSendFlows(c *gin.Context) {
 	upinfo["send_open"] = open
 	upinfo["send_flows"] = flows
 	upinfo["send_unit"] = flowUnit
+	if email != "" && util.CheckEmail(email) {
+		upinfo["send_email"] = email
+	} else if userInfo.Email != "" {
+		upinfo["send_email"] = userInfo.Email
+	}
 	if flowInfo.SendFlows <= flows {
 		upinfo["send_has"] = 0
 	}
